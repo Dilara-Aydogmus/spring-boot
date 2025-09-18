@@ -1,53 +1,47 @@
 package com.example.service;
 
-import com.example.data.BookStore;
 import com.example.model.Book;
+import com.example.repository.BookRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
 public class BookManagerService {
 
-    private final BookStore store;
+    private final BookRepository repo;
 
-    public BookManagerService(BookStore store) {
-        this.store = store;
+    public BookManagerService(BookRepository repo) {
+        this.repo = repo;
     }
 
-    // Yeni kitap ekleme servisi
+    @Transactional
     public Book add(String title, String author) {
-        return store.save(new Book(null, title, author));
+        return repo.save(new Book(title, author));
     }
 
-    // Kaydetme güncelleme servisi
-    public Book save(Book book) {
-        return store.save(book);
-    }
-
-    // listeleme servisi
+    @Transactional(readOnly = true)
     public List<Book> list() {
-        return store.findAll();
+        return repo.findAll();
     }
 
-    // ID ile getirme servisi
+    @Transactional(readOnly = true)
     public Book get(Long id) {
-        return store.findById(id);
+        return repo.findById(id).orElse(null);
     }
 
-    // Sadece başlığı güncelleme servisi
+    @Transactional
     public boolean updateTitle(Long id, String newTitle) {
-        Book b = store.findById(id);
-        if (b == null)
-            return false;
-
+        Book b = repo.findById(id).orElse(null);
+        if (b == null) return false;
         b.setTitle(newTitle);
-        store.save(b);
+        repo.save(b);
         return true;
     }
 
-    // Silme servisi
+    @Transactional
     public void delete(Long id) {
-        store.deleteById(id);
+        repo.deleteById(id);
     }
 }

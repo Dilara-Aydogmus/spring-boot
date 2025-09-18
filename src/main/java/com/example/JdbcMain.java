@@ -2,7 +2,7 @@ package com.example;
 
 import java.sql.*;
 
-public class JdbcDemo {
+public class JdbcMain {
     public static void main(String[] args) {
         try {
             // H2 veritabanına bağlan
