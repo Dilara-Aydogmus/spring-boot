@@ -6,7 +6,7 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 
 import java.util.List;
 
-public class App {
+public class Application {
     public static void main(String[] args) {
         // Spring context
         try (AnnotationConfigApplicationContext ctx = new AnnotationConfigApplicationContext(Config.class)) {
